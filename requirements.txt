@@ -1,0 +1,8 @@
+﻿flask
+playwright
+openai
+python-dotenv
+pydantic
+tenacity
+diskcache
+pillow   # needed only if you ever enable VISION_ENABLED=true

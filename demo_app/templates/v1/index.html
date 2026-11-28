@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>shopeasy</title>
+  <style>
+    body{font-size:11px;color:#b0b0b0;background:#fff;font-family:Arial,sans-serif;margin:0;padding:8px}
+    h2{font-size:12px;color:#ccc;font-weight:normal}
+    .wrap{max-width:580px}
+    input{width:190px;border:1px solid #e0e0e0;padding:2px 3px;font-size:10px;color:#aaa;margin-bottom:6px;display:block}
+    .row{display:flex;gap:8px}
+    .row input{width:88px}
+    button{background:#f0f0f0;color:#bbb;border:1px solid #ddd;padding:4px 10px;font-size:10px;margin-top:280px;display:block;cursor:pointer}
+    .note{font-size:9px;color:#ddd;margin-top:2px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>checkout</h2>
+    <form method="post" action="#">
+      <input type="text" placeholder="first name" name="fname"/>
+      <input type="text" placeholder="last name" name="lname"/>
+      <input type="email" placeholder="email" name="email"/>
+      <input type="text" placeholder="cc number" name="cc"/>
+      <div class="row">
+        <input type="text" placeholder="exp" name="exp"/>
+        <input type="text" placeholder="cvv" name="cvv"/>
+      </div>
+      <input type="text" placeholder="address" name="addr"/>
+      <input type="text" placeholder="city, state, zip" name="city"/>
+      <!-- button intentionally below the fold with no visual cue -->
+      <button type="submit">continue</button>
+      <p class="note">* all fields req</p>
+    </form>
+  </div>
+</body>
+</html>

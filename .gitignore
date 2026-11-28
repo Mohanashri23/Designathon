@@ -1,0 +1,22 @@
+# Python artefacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+*.log
+# Virtual‑env
+.venv/
+.vscode/
+.idea/
+# Cached LLM responses & temporary files
+cache/
+tmp_screenshots/
+elderly_j2_log.json
+
+# Secrets – never commit
+.env
+backend/.env

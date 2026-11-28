@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopEasy — Checkout (Step 1 of 3)</title>
+  <style>
+    /* ── Reset & base ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #111827;
+      background: #f3f4f6;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+
+    /* ── Layout ───────────────────────────────────────────────────── */
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+
+    /* ── Progress bar ─────────────────────────────────────────────── */
+    .progress-label {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+    .progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+    .step {
+      flex: 1;
+      height: 5px;
+      border-radius: 3px;
+      background: #e5e7eb;
+    }
+    .step.active { background: #6366f1; }
+
+    /* ── Headings ─────────────────────────────────────────────────── */
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    /* ── Form elements ────────────────────────────────────────────── */
+    .field { margin-bottom: 18px; }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: #111827;
+      background: #fff;
+      transition: border-color .15s;
+    }
+    input:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+    }
+    input::placeholder { color: #9ca3af; }
+    .hint {
+      font-size: 0.75rem;
+      color: #6b7280;
+      margin-top: 5px;
+    }
+    .row { display: flex; gap: 12px; }
+    .row .field { flex: 1; }
+
+    /* ── CTA button ───────────────────────────────────────────────── */
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      background: #6366f1;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+    }
+    button[type="submit"]:hover { background: #4f46e5; }
+    button[type="submit"]:active { transform: scale(.98); }
+    button[type="submit"]:focus-visible {
+      outline: 3px solid #a5b4fc;
+      outline-offset: 2px;
+    }
+
+    /* ── Trust badge ──────────────────────────────────────────────── */
+    .trust {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 16px;
+    }
+    .trust strong { color: #6b7280; }
+
+    /* ── Section divider ──────────────────────────────────────────── */
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: #9ca3af;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 20px;
+      margin-top: 20px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main id="checkout-main">
+    <!-- Progress -->
+    <p class="progress-label" aria-hidden="true">Step 1 of 3 — Your Details</p>
+    <div class="progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3"
+         aria-label="Checkout step 1 of 3">
+      <div class="step active"></div>
+      <div class="step"></div>
+      <div class="step"></div>
+    </div>
+
+    <h1>Checkout</h1>
+    <p class="subtitle">Fill in your details below. All fields marked * are required.</p>
+
+    <form method="post" action="#" aria-label="Checkout form" novalidate>
+      <!-- Personal details -->
+      <div class="row">
+        <div class="field">
+          <label for="fname">First Name *</label>
+          <input id="fname" type="text" name="fname" placeholder="Jane"
+                 autocomplete="given-name" required aria-required="true"/>
+        </div>
+        <div class="field">
+          <label for="lname">Last Name *</label>
+          <input id="lname" type="text" name="lname" placeholder="Doe"
+                 autocomplete="family-name" required aria-required="true"/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address *</label>
+        <input id="email" type="email" name="email" placeholder="jane@example.com"
+               autocomplete="email" required aria-required="true"/>
+        <p class="hint" id="email-hint">We'll send your order confirmation here.</p>
+      </div>
+
+      <!-- Payment section -->
+      <p class="section-title" aria-label="Payment details section">💳 Payment Details</p>
+
+      <div class="field">
+        <label for="cc">Card Number *</label>
+        <input id="cc" type="text" name="cc" placeholder="1234 5678 9012 3456"
+               inputmode="numeric" autocomplete="cc-number" aria-describedby="cc-hint"/>
+        <p class="hint" id="cc-hint">16-digit number on the front of your card.</p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="exp">Expiry Date *</label>
+          <input id="exp" type="text" name="exp" placeholder="MM / YY"
+                 autocomplete="cc-exp" inputmode="numeric"/>
+        </div>
+        <div class="field">
+          <label for="cvv">CVV *</label>
+          <input id="cvv" type="text" name="cvv" placeholder="3 digits"
+                 autocomplete="cc-csc" inputmode="numeric" aria-describedby="cvv-hint"/>
+          <p class="hint" id="cvv-hint">On the back of your card.</p>
+        </div>
+      </div>
+
+      <!-- Shipping section -->
+      <p class="section-title" aria-label="Shipping address section">📦 Shipping Address</p>
+
+      <div class="field">
+        <label for="addr">Street Address *</label>
+        <input id="addr" type="text" name="addr" placeholder="123 Main St"
+               autocomplete="street-address"/>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="city">City *</label>
+          <input id="city" type="text" name="city" placeholder="San Francisco"
+                 autocomplete="address-level2"/>
+        </div>
+        <div class="field">
+          <label for="zip">ZIP Code *</label>
+          <input id="zip" type="text" name="zip" placeholder="94103"
+                 inputmode="numeric" autocomplete="postal-code"/>
+        </div>
+      </div>
+
+      <button type="submit" id="btn-continue">Continue to Shipping →</button>
+    </form>
+
+    <p class="trust">🔒 <strong>Secure checkout.</strong> Your data is encrypted and never shared.</p>
+  </main>
+</body>
+</html>
